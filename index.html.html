@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Riaz Ahamed — Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Riaz Ahamed — Full‑stack developer (HTML, CSS, JS, React, PHP, Angular, WordPress, SQL, SEO). Functionality‑first builds. Freelancer from Coimbatore, India."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <style>
+      :root {
+        --bg: #0b1220; /* charcoal/navy */
+        --panel: #101827; /* cards */
+        --text: #e6edf3; /* main text */
+        --muted: #94a3b8; /* secondary text */
+        --accent: #14b8a6; /* teal */
+        --accent-2: #38bdf8; /* sky */
+        --ring: 0 0 0 2px rgba(20, 184, 166, 0.35);
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        --radius: 16px;
+        --radius-lg: 22px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial;
+        color: var(--text);
+        background: radial-gradient(
+            700px 350px at 15% -10%,
+            rgba(20, 184, 166, 0.1),
+            transparent 60%
+          ),
+          radial-gradient(
+            700px 350px at 110% 0%,
+            rgba(56, 189, 248, 0.1),
+            transparent 60%
+          ),
+          var(--bg);
+        line-height: 1.55;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        width: min(1200px, 92%);
+        margin: 0 auto;
+      }
+
+      /* NAV */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(140%) blur(10px);
+        background: linear-gradient(
+          to bottom,
+          rgba(11, 18, 32, 0.9),
+          rgba(11, 18, 32, 0.55)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #081217;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        box-shadow: var(--shadow);
+      }
+      .nav-links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+      }
+      .nav-links a:hover {
+        box-shadow: var(--ring);
+        border-color: rgba(56, 189, 248, 0.5);
+      }
+
+      /* Mobile Nav */
+      .menu-btn {
+        display: none;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        padding: 8px 10px;
+      }
+      @media (max-width: 720px) {
+        .nav-inner {
+          gap: 10px;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .nav-links {
+          display: none;
+          width: 100%;
+        }
+        .nav.open .nav-links {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          margin-top: 10px;
+        }
+        .nav .nav-links a {
+          flex: 1;
+          text-align: center;
+        }
+        .nav .container {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+
+      /* HERO */
+      .hero {
+        position: relative;
+        min-height: 88vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      #scene {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 18px;
+        justify-items: center;
+        text-align: center;
+        padding: 80px 0 60px;
+      }
+      .kicker {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        color: var(--muted);
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 13px;
+      }
+      .title {
+        font-size: clamp(24px, 5vw, 48px);
+        font-weight: 800;
+        line-height: 1.05;
+      }
+      .grad {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .subtitle {
+        color: var(--muted);
+        max-width: 780px;
+        font-size: clamp(14px, 2.5vw, 16px);
+      }
+      .cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .btn.primary {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #001014;
+        border-color: transparent;
+      }
+      .btn:hover {
+        box-shadow: var(--ring);
+      }
+
+      .badge-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 6px;
+      }
+      .chip {
+        font-size: 12px;
+        font-weight: 800;
+        color: #061218;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      }
+
+      /* SECTION */
+      section {
+        padding: 50px 0;
+      }
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      h2 {
+        margin: 0;
+        font-size: clamp(20px, 3.5vw, 28px);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* CARDS */
+      .card {
+        background: rgba(16, 24, 39, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius-lg);
+        padding: 18px;
+        box-shadow: var(--shadow);
+        font-size: clamp(14px, 2.5vw, 16px);
+      }
+
+      /* GRID */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      @media (min-width: 900px) {
+        .grid-2 {
+          grid-template-columns: 1.2fr 0.8fr;
+        }
+      }
+
+      /* SKILLS */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 12px;
+      }
+      .skill {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 14px;
+      }
+      .skill svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* FUNCTIONALITY */
+      .feat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+      }
+      .feat {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 16px;
+        display: grid;
+        gap: 8px;
+      }
+      .feat .t {
+        font-weight: 800;
+        font-size: 16px;
+      }
+      .feat ul {
+        margin: 8px 0 0 16px;
+        padding: 0;
+        font-size: 14px;
+      }
+      .feat li {
+        margin: 4px 0;
+      }
+
+      /* PROJECTS */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+      }
+      .project {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .frame-wrap {
+        position: relative;
+        aspect-ratio: 16/10;
+        background: #0a1016;
+      }
+      .frame-wrap iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: white;
+      }
+      .frame-blur {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        background: linear-gradient(
+          180deg,
+          rgba(10, 16, 22, 0.35),
+          rgba(10, 16, 22, 0.85)
+        );
+        opacity: 0;
+        transition: 0.3s;
+      }
+      .project:hover .frame-blur {
+        opacity: 1;
+      }
+      .project-body {
+        padding: 14px;
+        font-size: 14px;
+      }
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .tag {
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px dashed rgba(255, 255, 255, 0.18);
+        padding: 4px 8px;
+        border-radius: 999px;
+      }
+
+      /* CONTACT */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      @media (min-width: 900px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #0e1420;
+        color: var(--text);
+        font-size: 14px;
+      }
+      textarea.input {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .submit {
+        padding: 10px 16px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #001014;
+        font-weight: 800;
+        border: 0;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      /* Mobile Adjustments */
+      @media (max-width: 720px) {
+        .hero-content {
+          padding: 50px 0 30px;
+        }
+        .container {
+          width: min(100%, 92%);
+        }
+        section {
+          padding: 30px 0;
+        }
+        .card {
+          padding: 12px;
+        }
+        .skills-grid {
+          grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+          gap: 8px;
+        }
+        .feat-grid {
+          grid-template-columns: 1fr;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .title {
+          font-size: clamp(20px, 4.5vw, 36px);
+        }
+        .subtitle {
+          font-size: clamp(13px, 2vw, 14px);
+        }
+        .btn {
+          font-size: 13px;
+          padding: 8px 14px;
+        }
+        .input {
+          font-size: 13px;
+          padding: 8px 10px;
+        }
+        .submit {
+          font-size: 13px;
+          padding: 8px 14px;
+        }
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 30px 0 60px;
+        color: var(--muted);
+      }
+      .foot {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .gh {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .pill {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 12px;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .mono {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav class="nav" id="topNav">
+      <div class="container nav-inner" data-aos="fade-down">
+        <div class="brand">
+          <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+            ☰
+          </button>
+          <div class="logo">RA</div>
+          <div>Riaz Ahamed</div>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#features">Functionality</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <canvas id="scene"></canvas>
+      <div class="hero-content container">
+        <span class="kicker" data-aos="zoom-in"
+          >Developer · Freelancer · Problem Solver</span
+        >
+        <h1 class="title" data-aos="fade-up" data-aos-delay="80">
+          Hi, I'm <span class="grad">Riaz Ahamed</span><br />Full‑stack
+          Developer from Coimbatore
+        </h1>
+        <p class="subtitle" data-aos="fade-up" data-aos-delay="140">
+          I build <b>functionality‑rich</b>, fast, dynamic websites and web apps
+          — end‑to‑end. Experience at <b>Zeromie Infotec</b> &
+          <b>Motiv8 Studios (Tiruppur)</b>, plus multiple freelance projects.
+        </p>
+        <div class="badge-row" data-aos="fade-up" data-aos-delay="200">
+          <span class="chip">Functionality Specialist</span>
+          <span class="chip">Performance‑first</span>
+          <span class="chip">Clean UI/UX</span>
+          <span class="chip">SEO Friendly</span>
+        </div>
+        <div class="cta" data-aos="fade-up" data-aos-delay="240">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#contact">Hire Me</a>
+        </div>
+        <div class="row muted" data-aos="fade-up" data-aos-delay="280">
+          <span class="pill">Coimbatore, Tamil Nadu, India</span>
+          <span class="pill mono">Email: riazahamedsikandar@gmail.com</span>
+          <span class="pill mono">Phone: 8667632957</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container grid-2">
+        <div class="card" data-aos="fade-right">
+          <div class="section-head">
+            <h2>About Me</h2>
+            <span class="muted">Quick intro</span>
+          </div>
+          <p>
+            I'm a <b>functionality‑first</b> developer who has worked with
+            <b>Zeromie Infotec</b> and <b>Motiv8 Studios</b> (ad‑based company).
+            In our product pipeline, we take ideas from concept to launch — I
+            build the website end‑to‑end (UI, backend, integrations, SEO). I
+            also freelance, delivering <b>dynamic business websites</b>,
+            portals, and dashboards.
+          </p>
+          <div class="row" style="margin-top: 8px">
+            <span class="pill">Dynamic Websites</span>
+            <span class="pill">Auth & Dashboards</span>
+            <span class="pill">APIs</span>
+            <span class="pill">Payments</span>
+          </div>
+        </div>
+        <div class="card" data-aos="fade-left">
+          <div class="section-head">
+            <h2>Contact & Profiles</h2>
+            <span class="muted">Let's connect</span>
+          </div>
+          <div class="row" style="margin-bottom: 12px">
+            <a
+              class="gh"
+              id="github-link"
+              href="https://github.com/riazahamedsikandar"
+              target="_blank"
+              rel="noopener"
+              title="https://github.com/riazahamedsikandar"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 .5A12 12 0 0 0 0 12.6c0 5.3 3.4 9.8 8.1 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.5-1.5-1.9-1.5-1.9-1.2-.9.1-.9.1-.9 1.3.1 2 .1 2.8 1.7 1.2 2.1 3.2 1.5 4 .1.1-.6.5-1 .9-1.2-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.2a11.7 11.7 0 0 1 6.1 0c2.4-1.5 3.4-1.2 3.4-1.2.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.6-2.7 5.6-5.3 5.9.5.4 1 .1 1.5 2v2.2c0 .3.2.7.8.6A12 12 0 0 0 24 12.6 12 12 0 0 0 12 .5Z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <span class="pill mono">Mail: riazahamedsikandar@gmail.com</span>
+            <span class="pill mono">Phone: 8667632957</span>
+            <span class="pill mono"
+              >Education: B.Com (CA), N.G.P College — 2018</span
+            >
+          </div>
+          <p class="muted">
+            Tip: Click the GitHub pill later and paste your URL in the href (in
+            JS section).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <h2>Skills, Tools & Other Strengths</h2>
+          <!-- <span class="muted">With logos</span> -->
+        </div>
+        <div class="skills-grid">
+          <div class="skill">
+            <svg viewBox="0 0 128 128">
+              <g fill="none" stroke="currentColor" stroke-width="8">
+                <ellipse cx="64" cy="64" rx="60" ry="24" />
+                <ellipse
+                  cx="64"
+                  cy="64"
+                  rx="60"
+                  ry="24"
+                  transform="rotate(60 64 64)"
+                />
+                <ellipse
+                  cx="64"
+                  cy="64"
+                  rx="60"
+                  ry="24"
+                  transform="rotate(120 64 64)"
+                />
+              </g>
+              <circle cx="64" cy="64" r="8" fill="currentColor" /></svg
+            ><b>React</b>
+          </div>
+          <div class="skill">
+            <svg viewBox="0 0 128 128">
+              <circle
+                cx="64"
+                cy="64"
+                r="60"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="8"
+              />
+              <path
+                d="M31 47c5-17 21-29 40-29 20 0 37 14 40 33 2 13-2 24-10 34"
+                stroke="currentColor"
+                stroke-width="8"
+                fill="none"
+              />
+              <path
+                d="M48 49l21 59M74 49l11 30"
+                stroke="currentColor"
+                stroke-width="8"
+              /></svg
+            ><b>WordPress</b>
+          </div>
+          <div class="skill">
+            <svg viewBox="0 0 128 128">
+              <path
+                d="M18 10l10 100 36 8 36-8 10-100H18z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="8"
+              />
+              <path
+                d="M38 34h52M40 58h48M43 82h22"
+                stroke="currentColor"
+                stroke-width="8"
+              /></svg
+            ><b>CSS</b>
+          </div>
+          <div class="skill">
+            <svg viewBox="0 0 128 128">
+              <rect
+                x="12"
+                y="12"
+                width="104"
+                height="104"
+                rx="14"
+                ry="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="8"
+              />
+              <path
+                d="M48 40v44c0 12 24 12 24 0"
+                stroke="currentColor"
+                stroke-width="8"
+                fill="none"
+              /></svg
+            ><b>JavaScript</b>
+          </div>
+          <div class="skill">
+            <svg viewBox="0 0 128 64">
+              <ellipse
+                cx="64"
+                cy="32"
+                rx="56"
+                ry="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="6"
+              />
+              <text
+                x="28"
+                y="40"
+                font-size="28"
+                font-weight="700"
+                fill="currentColor"
+              >
+                PHP
+              </text></svg
+            ><b>PHP</b>
+          </div>
+          <div class="skill">
+            <svg viewBox="0 0 128 128">
+              <ellipse
+                cx="64"
+                cy="24"
+                rx="40"
+                ry="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="8"
+              />
+              <path
+                d="M24 24v56c0 8 18 14 40 14s40-6 40-14V24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="8"
+              /></svg
+            ><b>SQL</b>
+          </div>
+          <div class="skill">
+            <svg viewBox="0 0 128 128">
+              <circle
+                cx="50"
+                cy="50"
+                r="28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="8"
+              />
+              <path
+                d="M70 70l30 30"
+                stroke="currentColor"
+                stroke-width="10"
+                stroke-linecap="round"
+              /></svg
+            ><b>SEO</b>
+          </div>
+          <div class="skill"><b>Angular</b></div>
+          <div class="skill"><b>Firebase</b></div>
+          <div class="skill"><b>XAMPP</b></div>
+          <div class="skill"><b>GitHub</b></div>
+          <div class="skill"><b>Digital Marketing</b></div>
+          <div class="skill"><b>Canva</b></div>
+          <div class="skill"><b>MS Office</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNCTIONALITY -->
+    <section id="features">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <h2>Functionality I Build (Expert)</h2>
+          <span class="muted">Core modules I can deliver quickly</span>
+        </div>
+        <div class="feat-grid">
+          <div class="feat" data-aos="fade-up" data-aos-delay="60">
+            <div class="t">1) Auth, Roles & Dashboards</div>
+            <p class="muted">
+              Secure login, JWT/Session, role‑based access, admin dashboards.
+            </p>
+            <ul>
+              <li>User/Staff roles & permissions</li>
+              <li>Password reset / OTP</li>
+              <li>Audit logs & activity tracking</li>
+            </ul>
+          </div>
+          <div class="feat" data-aos="fade-up" data-aos-delay="100">
+            <div class="t">2) Payments & E‑commerce</div>
+            <p class="muted">
+              Checkout flows, subscriptions, orders, invoices.
+            </p>
+            <ul>
+              <li>Razorpay/Stripe integration</li>
+              <li>Order management, GST invoice</li>
+              <li>Admin products & coupons</li>
+            </ul>
+          </div>
+          <div class="feat" data-aos="fade-up" data-aos-delay="140">
+            <div class="t">3) Real‑time & Notifications</div>
+            <p class="muted">Live data updates and user comms.</p>
+            <ul>
+              <li>Live search & filters</li>
+              <li>Email/SMS/WhatsApp alerts</li>
+              <li>Webhooks & cron jobs</li>
+            </ul>
+          </div>
+          <div class="feat" data-aos="fade-up" data-aos-delay="180">
+            <div class="t">4) CMS, Reports & Integrations</div>
+            <p class="muted">Editable content and connected systems.</p>
+            <ul>
+              <li>Custom CMS (admin editable)</li>
+              <li>Excel/Sheets import‑export</li>
+              <li>3rd‑party APIs (Maps, ERPs)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <h2>Featured Projects (Dynamic Websites)</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project" data-aos="zoom-in">
+            <div class="frame-wrap">
+              <iframe
+                src="https://experiencereboot.com"
+                loading="lazy"
+                title="Experience Reboot"
+              ></iframe>
+              <div class="frame-blur">If preview is blocked, click “Open”.</div>
+            </div>
+            <div class="project-body">
+              <h3>Experience Reboot</h3>
+              <p class="muted">
+                Dynamic business website built with <b>PHP + SQL</b>.
+                Speed‑optimized & clean navigation.
+              </p>
+              <div class="tag-row">
+                <span class="tag">PHP</span><span class="tag">SQL</span
+                ><span class="tag">Dynamic</span>
+              </div>
+              <div class="row" style="margin-top: 10px">
+                <a
+                  class="gh"
+                  href="https://experiencereboot.com"
+                  target="_blank"
+                  >Open</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="project" data-aos="zoom-in" data-aos-delay="80">
+            <div class="frame-wrap">
+              <iframe
+                src="https://masagrofoods.com/"
+                loading="lazy"
+                title="Masagro Foods"
+              ></iframe>
+              <div class="frame-blur">If preview is blocked, click “Open”.</div>
+            </div>
+            <div class="project-body">
+              <h3>Masagro Foods</h3>
+              <p class="muted">
+                Dynamic company site with <b>WordPress</b>, custom tweaks & SEO
+                basics.
+              </p>
+              <div class="tag-row">
+                <span class="tag">WordPress</span
+                ><span class="tag">Dynamic</span><span class="tag">SEO</span>
+              </div>
+              <div class="row" style="margin-top: 10px">
+                <a class="gh" href="https://masagrofoods.com/" target="_blank"
+                  >Open</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="project" data-aos="zoom-in" data-aos-delay="120">
+            <div class="frame-wrap">
+              <iframe
+                src="https://yarnplayer.com/"
+                loading="lazy"
+                title="YarnPlayer"
+              ></iframe>
+              <div class="frame-blur">If preview is blocked, click “Open”.</div>
+            </div>
+            <div class="project-body">
+              <h3>YarnPlayer</h3>
+              <p class="muted">
+                Dynamic brand website on <b>WordPress</b> with mobile‑first
+                layout & easy admin edits.
+              </p>
+              <div class="tag-row">
+                <span class="tag">WordPress</span
+                ><span class="tag">Dynamic</span>
+              </div>
+              <div class="row" style="margin-top: 10px">
+                <a class="gh" href="https://yarnplayer.com/" target="_blank"
+                  >Open</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="project" data-aos="zoom-in" data-aos-delay="160">
+            <div class="frame-wrap">
+              <iframe
+                src="https://kgischool.edu.in/home"
+                loading="lazy"
+                title="KGI School"
+              ></iframe>
+              <div class="frame-blur">If preview is blocked, click “Open”.</div>
+            </div>
+            <div class="project-body">
+              <h3>KGI School</h3>
+              <p class="muted">
+                Dynamic school portal in <b>PHP + SQL</b> with modular content &
+                clean information architecture.
+              </p>
+              <div class="tag-row">
+                <span class="tag">PHP</span><span class="tag">SQL</span
+                ><span class="tag">Dynamic</span>
+              </div>
+              <div class="row" style="margin-top: 10px">
+                <a
+                  class="gh"
+                  href="https://kgischool.edu.in/home"
+                  target="_blank"
+                  >Open</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <h2>Work Experience</h2>
+          <span class="muted">My professional journey</span>
+        </div>
+        <div class="card">
+          <h3>Work Description</h3>
+          <p class="muted">
+            At <b>Motiv8 Studios</b> (Tiruppur), I teamed up with a colleague in
+            an ad‑driven product pipeline: brainstorming → design → development
+            → launch → analytics. I build websites end‑to‑end and ensure smooth
+            hand‑off. Now as a freelancer, I continue the same quality — rapid
+            development, SEO‑friendly builds, performance tuning, and
+            <b>functionality modules</b> like auth, payments, notifications,
+            CMS, and integrations.
+          </p>
+          <div class="row" style="margin-top: 12px">
+            <span class="pill">Zeromie Infotec</span>
+            <span class="pill">Motiv8 Studios</span>
+            <span class="pill">Freelancer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <h2>Contact Me</h2>
+          <span class="muted">I’ll reply quickly</span>
+        </div>
+        <div class="contact-grid">
+          <form id="contact-form" class="card">
+            <label class="muted">Name</label>
+            <input
+              class="input"
+              type="text"
+              name="name"
+              placeholder="Your full name"
+              required
+            />
+            <label class="muted" style="margin-top: 10px">Email</label>
+            <input
+              class="input"
+              type="email"
+              name="email"
+              placeholder="Your email address"
+              required
+            />
+            <label class="muted" style="margin-top: 10px">Phone</label>
+            <input
+              class="input"
+              type="tel"
+              name="phone"
+              placeholder="Your phone number"
+              required
+            />
+            <label class="muted" style="margin-top: 10px">Message</label>
+            <textarea
+              class="input"
+              name="message"
+              placeholder="Tell me about your project..."
+              required
+            ></textarea>
+            <button id="submit-btn" class="submit" type="submit">
+              Send Message
+            </button>
+            <p id="form-status" class="muted" style="margin-top: 10px"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container foot" data-aos="fade-up">
+        <div class="row">
+          <div class="brand">
+            <div class="logo">RA</div>
+            <div>Riaz Ahamed</div>
+          </div>
+          <span>© <span id="year"></span> All rights reserved.</span>
+        </div>
+        <div class="row">
+          <a
+            class="gh"
+            id="footer-github"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          <a class="gh" href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- LIBS: THREE & AOS -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+      // ===== Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // ===== Mobile nav toggle
+      const nav = document.querySelector(".nav");
+      const btn = document.getElementById("menuBtn");
+      btn?.addEventListener("click", () => nav.classList.toggle("open"));
+
+      // ===== Set your GitHub once
+      document.getElementById("github-link").href =
+        "https://github.com/riazahamedsikandar";
+      document.getElementById("footer-github").href =
+        "https://github.com/riazahamedsikandar";
+
+      // ===== AOS init (site-wide)
+      AOS.init({
+        once: true,
+        offset: 80,
+        duration: 700,
+        easing: "ease-out-cubic",
+      });
+
+      // ===== THREE.JS 3D background (torus knot + particles)
+      const canvas = document.getElementById("scene");
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+      });
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, 2, 0.1, 100);
+      camera.position.set(0, 0, 7);
+
+      function resize() {
+        const w = window.innerWidth;
+        const h = Math.max(window.innerHeight * 0.88, 520);
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const knot = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(1.5, 0.42, 150, 32),
+        new THREE.MeshPhysicalMaterial({
+          color: 0x14b8a6,
+          metalness: 0.6,
+          roughness: 0.15,
+          clearcoat: 0.6,
+          transparent: true,
+          opacity: 0.9,
+        })
+      );
+      group.add(knot);
+
+      const sphere = new THREE.Mesh(
+        new THREE.SphereGeometry(3.2, 64, 64),
+        new THREE.MeshBasicMaterial({
+          color: 0x1b2a44,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.25,
+        })
+      );
+      group.add(sphere);
+
+      const pGeo = new THREE.BufferGeometry();
+      const count = 400;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 16;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 8;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+      }
+      pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      const points = new THREE.Points(
+        pGeo,
+        new THREE.PointsMaterial({ size: 0.03, color: 0x38bdf8 })
+      );
+      scene.add(points);
+
+      const amb = new THREE.AmbientLight(0xffffff, 0.6);
+      const key = new THREE.PointLight(0x38bdf8, 1.0, 18);
+      key.position.set(4, 2, 4);
+      const fill = new THREE.PointLight(0x14b8a6, 0.9, 18);
+      fill.position.set(-4, -2, -3);
+      scene.add(amb, key, fill);
+
+      function tick() {
+        group.rotation.y += 0.004;
+        group.rotation.x = Math.sin(performance.now() * 0.0002) * 0.08;
+        points.rotation.y -= 0.0008;
+        renderer.render(scene, camera);
+        requestAnimationFrame(tick);
+      }
+      tick();
+
+      const SHEETS_WEB_APP_URL =
+        "https://script.google.com/macros/s/AKfycbwzFy_iGxy3jgjAqTqDvojjuCR0OEX29FeCwTc5Oce4h_CeoQxHh6x25iPX1IQZvQEU/exec";
+
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("form-status");
+      const submitBtn = document.getElementById("submit-btn");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const payload = {
+          name: form.name.value.trim(),
+          email: form.email.value.trim(),
+          phone: form.phone.value.trim(),
+          message: form.message.value.trim(),
+          source: "Portfolio Website",
+          email_to: "riazahamedsikandar@gmail.com",
+        };
+        if (!SHEETS_WEB_APP_URL || SHEETS_WEB_APP_URL.startsWith("PASTE_")) {
+          status.textContent =
+            "Form not connected yet. Add your Google Sheets Web App URL.";
+          return;
+        }
+        try {
+          submitBtn.disabled = true;
+          status.textContent = "Sending...";
+          const res = await fetch(SHEETS_WEB_APP_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const text = await res.text();
+          if (res.ok) {
+            status.textContent =
+              "Thanks! Your message is saved. I’ll reach out soon.";
+            form.reset();
+          } else {
+            status.textContent = "Error: " + text;
+          }
+        } catch (err) {
+          console.error(err);
+          status.textContent = "Network error. Please try again.";
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
